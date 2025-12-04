@@ -37,8 +37,6 @@ public class OthelloController {
     // danh sach cac quan phai lat
     private List<Move> flipped = new ArrayList<>();
 
-    // xu ly animation lat
-    private final FlipAnimator animator = new FlipAnimator();
 
     @FXML
     public void initialize() {
@@ -55,7 +53,7 @@ public class OthelloController {
             flipped.clear();
             currentPlayer = BLACK;
             drawBoard();
-            updateCountsAndStatus();
+            updateCount();
         });
     }
 
@@ -80,13 +78,8 @@ public class OthelloController {
                 int value = b[i][j];
                 if (value != Board.EMPTY) {
                     Circle piece = new Circle(22);
-                    // xu ly animation lat
-                    if (animator.isFlippedCell(i,j,flipped)) {
-                        piece.setFill(value == BLACK ? Color.WHITE : Color.BLACK);
-                        animator.flipPiece(piece,value);
-                    } else {
-                        piece.setFill(value==BLACK?Color.BLACK:Color.WHITE);
-                    }
+                    piece.setFill(value==BLACK?Color.BLACK:Color.WHITE);
+
                     cell.getChildren().add(piece);
                 }
 
@@ -96,17 +89,16 @@ public class OthelloController {
             }
         }
 
-        updateCountsAndStatus();
+        updateCount();
     }
 
     // xu ly nc di cua human
     private void handleCellClick(int row, int col) {
-
         // ko co nc di hop le out
         if (!board.isValidMove(row,col,currentPlayer)) return;
 
         // danh sach phai lat cua human
-        flipped = board.makeMoveWithFlipped(new Move(row,col), currentPlayer);
+        flipped = board.flipDisc(new Move(row,col), currentPlayer);
 
         // nuoc di cuoi cung cua human duoc luu lai
         lastMove =  new Move(row, col);
@@ -135,8 +127,8 @@ public class OthelloController {
         return board.getValidMoves(BLACK).isEmpty() && board.getValidMoves(WHITE).isEmpty();
     }
 
-    // hien thi luot choi
-    private void updateCountsAndStatus() {
+    // hien thi luot choi va ti so tran
+    private void updateCount() {
         int black=0, white=0;
         for (int[] re : board.getBoard()) for (int i : re) {
             if (i==BLACK) black++; else if (i==WHITE) white++;
@@ -156,9 +148,9 @@ public class OthelloController {
         }
 
         String message;
-        if (black > white) message = "Đen thắng!";
-        else if (white > black) message = "Trắng thắng!";
-        else message = "Hòa!";
+        if (black > white) message = "Đen thắng!?>>?>?>?>?>?";
+        else if (white > black) message = "Trắng thắng!?>?>?>?>?>??>?>";
+        else message = "Hòa!>?>?>?>?>?";
 
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setHeaderText(null);
