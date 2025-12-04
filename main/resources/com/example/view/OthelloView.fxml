@@ -9,12 +9,8 @@
             fx:controller="controller.OthelloController"
             prefWidth="700" prefHeight="800"
             style="-fx-background-color: orange">
-    <!-- ==================== KHU VỰC CHÍNH ==================== -->
     <center>
         <VBox alignment="CENTER" spacing="25" prefHeight="600">
-            <padding>
-                <Insets top="20" bottom="20"/>
-            </padding>
 
             <!-- Dem quan -->
             <HBox alignment="CENTER" spacing="120">
@@ -25,6 +21,7 @@
                            style="-fx-font-size: 28px; -fx-text-fill: white; -fx-font-weight: bold;"/>
                 </VBox>
 
+                <!-- LUot choi cua BLack And White -->
                 <Label fx:id="statusLabel"
                        text="Lượt chơi: Đen"
                        style="-fx-font-size: 32px; -fx-text-fill: #006400; -fx-font-weight: bold;" />
@@ -37,7 +34,7 @@
                 </VBox>
             </HBox>
 
-            <!-- Bàn cờ -->
+            <!-- ban co -->
             <GridPane fx:id="gridPane"
                       alignment="CENTER"
                       hgap="4" vgap="4"
@@ -49,12 +46,9 @@
         </VBox>
     </center>
 
-    <!-- ==================== TRẠNG THÁI & NÚT ==================== -->
+    <!-- nut reset game -->
     <bottom>
         <VBox alignment="CENTER" spacing="12">
-            <padding>
-                <Insets top="15" bottom="15"/>
-            </padding>
             <Button fx:id="resetButton"
                     text="Bỏ game"
                     prefWidth="150" prefHeight="70"

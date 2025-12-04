@@ -100,21 +100,8 @@
             return validMoves;
         }
 
-        // tao ban sao board de tim bestMove
-        public Board clone() {
-            Board copy = new Board();
-            int[][] newBoard = new int[8][8];
-
-            for (int i = 0; i < 8; i++)
-                for (int j = 0; j < 8; j++)
-                    newBoard[i][j] = this.board[i][j];
-
-            copy.board = newBoard;
-            return copy;
-        }
-
         // danh sach nc quan co bi lat
-        public List<Move> makeMoveWithFlipped(Move move, int player) {
+        public List<Move> flipDisc(Move move, int player) {
             List<Move> flipped = new ArrayList<>();
 
             // thực hiện move
