@@ -71,7 +71,7 @@ public class OthelloController {
 
                 String style = "-fx-border-color:#2a2a2a;-fx-border-width:1;" +
                         "-fx-background-color:linear-gradient(to bottom,#145214,#0e3f0e);";
-                if (currentPlayer == BLACK && board.isValidMove(i,j,BLACK)) style += ";-fx-background-color:yellow;";
+                if (board.isValidMove(i,j,currentPlayer)) style += ";-fx-background-color:yellow;";
                 if (lastMove!=null && i==lastMove.getRow() && j==lastMove.getColumn())
                     style += ";-fx-border-color:red;-fx-border-width:3;";
 
@@ -101,19 +101,18 @@ public class OthelloController {
 
     // xu ly nc di cua human
     private void handleCellClick(int row, int col) {
-       // khong phai nguoi choi thi out
-        if (currentPlayer != BLACK) return;
+
         // ko co nc di hop le out
-        if (!board.isValidMove(row,col,BLACK)) return;
+        if (!board.isValidMove(row,col,currentPlayer)) return;
 
         // danh sach phai lat cua human
-        flipped = board.makeMoveWithFlipped(new Move(row,col), BLACK);
+        flipped = board.makeMoveWithFlipped(new Move(row,col), currentPlayer);
 
         // nuoc di cuoi cung cua human duoc luu lai
         lastMove =  new Move(row, col);
 
         // chuyen luot
-        currentPlayer = WHITE;
+        currentPlayer = (currentPlayer == BLACK ? WHITE : BLACK);
 
         // ve lai giao dien
         drawBoard();
@@ -121,32 +120,13 @@ public class OthelloController {
         // game ket thuc roi choi gi nua
         if (gameEnd()) { showGameResult(); return; }
 
-        // AI choi tu tu cham rai
-        PauseTransition pause = new PauseTransition(Duration.seconds(0.5));
 
-        // nguoi choi xong phai toi AI
-        pause.setOnFinished(e -> handleAIMove());
-        pause.play();
+
     }
 
     // xu ly nc di cua AI
     private void handleAIMove() {
-        // lay nuoc di tot nhat cho AI
-        Move bestMove = whitePlayer.getMove(board);
-        if (bestMove != null) {
-            // lay danh sach cac quan bi lat
-            flipped = board.makeMoveWithFlipped(bestMove, WHITE);
-            // nuoc di cuoi cung cua AI duoc luu lai
-            lastMove = bestMove;
-        }
-
-        // chuyen luot
-        currentPlayer = BLACK;
-
-        // ve lai giao dien
-        drawBoard();
-
-        if (gameEnd()) showGameResult();
+        // nothing new
     }
 
 
